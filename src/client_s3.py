@@ -3,6 +3,7 @@ import boto3
 from .logger import logger
 from botocore.exceptions import NoCredentialsError
 from dotenv import load_dotenv
+from botocore.client import Config  # Add this at the top
 load_dotenv()
 class S3:
     def __init__(self, region, access_key, secret_key, bucket_name, endpoint_url):
@@ -38,7 +39,8 @@ class S3:
                 region_name=self.region,
                 aws_access_key_id=self.access_key,
                 aws_secret_access_key=self.secret_key,
-                endpoint_url=self.endpoint_url
+                endpoint_url=self.endpoint_url,
+                config=Config(signature_version='s3v4') 
             )
             return client.generate_presigned_url(
                 "get_object",
@@ -85,6 +87,7 @@ def get_s3_instance():
             secret_key=os.getenv("S3_SECRET_KEY"),
             bucket_name=os.getenv("S3_BUCKET_NAME"),
             endpoint_url=os.getenv("S3_ENDPOINT_URL")
+            
         )
         print(s3_instance)
         return s3_instance

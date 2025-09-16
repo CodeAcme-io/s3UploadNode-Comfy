@@ -71,7 +71,7 @@ class UploadFileS3:
             s3_path = filename if not s3_folder else os.path.join(s3_folder, filename)
 
             # Upload file
-            S3_INSTANCE.upload_file(path, s3_path)
+            s3_path = S3_INSTANCE.upload_file(path, s3_path)
 
             # Generate URL
             if presigned_url == "true":
